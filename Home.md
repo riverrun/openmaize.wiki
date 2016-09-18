@@ -10,7 +10,7 @@ started to compile this wiki! :-)
 Summary:
 
 * Home
-* What is OpenMaize
+* [What is Openmaize](https://github.com/riverrun/openmaize/wiki/What-is-Openmaize)
 * How to integrate Openmaize in a Phoenix project
 * Available authentication modes
 * Reference sources

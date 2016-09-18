@@ -1,3 +1,6 @@
 ###One Time Password:  
-[RFC 4226](https://tools.ietf.org/html/rfc4226) - HOTP: An HMAC-Based One-Time Password Algorithm  
-[RFC 6238](https://tools.ietf.org/html/rfc6238) - TOTP: Time-Based One-Time Password Algorithm  
+**IETF** - [RFC 4226](https://tools.ietf.org/html/rfc4226) - HOTP: An HMAC-Based One-Time Password Algorithm  
+**IETF** - [RFC 6238](https://tools.ietf.org/html/rfc6238) - TOTP: Time-Based One-Time Password Algorithm  
+
+**NIST** - [Digital Authentication Guidelines](https://pages.nist.gov/800-63-3/sp800-63b.html)  
+

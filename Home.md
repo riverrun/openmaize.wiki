@@ -1,4 +1,3 @@
-#Openmaize Documentation
 ##Welcome to the openmaize wiki!
 
 Openmaize is an authentication library for Plug-based Elixir applications.
@@ -11,3 +10,8 @@ Summary:
 * Available authentication modes
 * [Reference sources](https://github.com/riverrun/openmaize/wiki/Reference-sources)
 * Other interesting sources
+
+Links to documentation and source:
+
+* [docs](https://hexdocs.pm/openmaize/api-reference.html)
+* [source](https://github.com/riverrun/openmaize)

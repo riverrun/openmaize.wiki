@@ -1,7 +1,3 @@
-##Welcome to [Openmaize](https://hexdocs.pm/openmaize/api-reference.html)
-
-Openmaize is an authentication library for Plug-based Elixir applications.
-
 Openmaize aims to be:
 
 * secure
@@ -17,3 +13,7 @@ It's dependencies are:
 
 So far, it has only been tested on Phoenix applications, but it should work with any
 Plug-based application. 
+
+###Openmaize???
+
+The name Openmaize is a pun on the phrase "Open Sesame", which comes from the story of Alibaba and the Forty Thieves.

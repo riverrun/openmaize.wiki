@@ -1,13 +1,11 @@
-# Openmaize with new Phoenix project
-
-## Create new phoenix project
+###Create new phoenix project
 
 Run the following commands (replace alibaba with the name of your project):
 
     mix phoenix.new alibaba
     cd alibaba
 
-## Edit the database configuration
+###Edit the database configuration
 
 Edit the database configuration, changing the username and password in
 the `config/dev.exs` and `config/test.exs` files.
@@ -17,7 +15,7 @@ If you have `sed` installed, you can do this by running the following commands:
     sed -i 's/username: "postgres"/username: "dev"/g' config/dev.exs config/test.exs
     sed -i 's/password: "postgres"/password: System.get_env("POSTGRES_PASS")/g' config/dev.exs config/test.exs
 
-## Add openmaize to deps and applications
+###Add openmaize to deps and applications
 
 1. Add openmaize to your `mix.exs` dependencies
 
@@ -37,7 +35,7 @@ If you have `sed` installed, you can do this by running the following commands:
 
 3. Run `mix deps.get`
 
-# Create the Openmaize authorization and user model files
+###Create the Openmaize authorization and user model files
 
 For a basic setup, run the following command:
 
@@ -53,11 +51,11 @@ If you want to create authentication files for an api, use the `--api` option
 
     mix openmaize.gen.phoenixauth --api
 
-## Create the database and run the migration
+###Create the database and run the migration
 
     mix ecto.setup
 
-## Customize the Phoenix app
+###Customize the Phoenix app
 
 If you ran the `mix openmaize.gen.phoenixauth` command with the
 `--confirm` option, you will need to edit the `lib/name_of_your_project/mailer.ex`

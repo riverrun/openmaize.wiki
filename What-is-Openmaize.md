@@ -1,18 +1,14 @@
-Openmaize aims to be:
+Openmaize is a collection of functions which can be used to authenticate users in any Plug-based application. It aims to be secure, lightweight and well-documented.
 
-* secure
-* lightweight
-* easy to use
-* well documented
+##Plug
 
-It's dependencies are:
+Before going into more detail about what Openmaize is, it will be useful to look closer at what a `Plug` is.
 
-* Plug
-* Ecto
-* Comeonin
+In simple terms, a Plug is a function that takes a `conn` (connection) struct as input, modifies the struct or checks certain values within the struct, and then returns the struct. As Plugs are composable, it is very straightforward to chain many of them together into a `pipeline`.
 
-So far, it has only been tested on Phoenix applications, but it should work with any
-Plug-based application. 
+##Openmaize Plugs
+
+All of the Openmaize Plugs check values within the conn struct and then either set the `current_user` or add an info or error message to the conn struct.
 
 ###Openmaize???
 

@@ -8,8 +8,32 @@ In simple terms, a Plug is a function that takes a `conn` (connection) struct as
 
 ##Openmaize Plugs
 
-All of the Openmaize Plugs check values within the conn struct and then either set the `current_user` or add an info or error message to the conn struct.
+All of the Openmaize Plugs check values within the conn struct and then either set the `current_user` or add an `openmaize_info` or `openmaize_error` message to the conn struct.
 
-###Openmaize???
+###Openmaize.Authenticate
+
+Set the `current_user` value based on the session information in the `conn`.
+
+###Openmaize.Login
+
+Attempt to login the user.
+
+###Openmaize.OnetimePass
+
+Attempt to login the user a one-time password.
+
+###Openmaize.ConfirmEmail
+
+Check the email confirmation link.
+
+###Openmaize.ResetPassword
+
+Check the email confirmation link so that the user's password can be reset.
+
+###Openmaize.Remember
+
+Set the `current_user` value based on a `remember me` cookie in the `conn`.
+
+##Openmaize???
 
 The name Openmaize is a pun on the phrase "Open Sesame", which comes from the story of Alibaba and the Forty Thieves.

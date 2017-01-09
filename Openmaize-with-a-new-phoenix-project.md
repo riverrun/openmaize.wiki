@@ -7,6 +7,8 @@ Run the following commands (replace alibaba with the name of your project):
 
 ###Run the Openmaize installer
 
+Download and install the [openmaize_phx installer](https://github.com/riverrun/openmaize/raw/master/installer/archives/openmaize_phx-2.7.0.ez).
+
 For a basic setup, run the following command:
 
     mix openmaize.phx

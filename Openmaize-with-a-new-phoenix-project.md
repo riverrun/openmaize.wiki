@@ -5,15 +5,24 @@ Run the following commands (replace alibaba with the name of your project):
     mix phoenix.new alibaba
     cd alibaba
 
-###Edit the database configuration
+###Run the Openmaize installer
 
-Edit the database configuration, changing the username and password in
-the `config/dev.exs` and `config/test.exs` files.
+For a basic setup, run the following command:
 
-If you have `sed` installed, you can do this by running the following commands:
+    mix openmaize.phx
 
-    sed -i 's/username: "postgres"/username: "dev"/g' config/dev.exs config/test.exs
-    sed -i 's/password: "postgres"/password: System.get_env("POSTGRES_PASS")/g' config/dev.exs config/test.exs
+With the above command, the user model uses "username" to identify the user. If you want to use "email" instead, run this command:
+
+    mix openmaize.phx email
+
+If you want to add email confirmation and password resetting, add
+the `--confirm` option:
+
+    mix openmaize.phx --confirm
+
+If you want to create authentication files for an api, use the `--api` option:
+
+    mix openmaize.phx --api
 
 ###Add openmaize to deps and applications
 
@@ -21,7 +30,7 @@ If you have `sed` installed, you can do this by running the following commands:
 
     ```elixir
     defp deps do
-      [{:openmaize, "~> 2.4"}]
+      [{:openmaize, "~> 2.7"}]
     end
     ```
 
@@ -35,21 +44,15 @@ If you have `sed` installed, you can do this by running the following commands:
 
 3. Run `mix deps.get`
 
-###Create the Openmaize authorization and user model files
+###Edit the database configuration
 
-For a basic setup, run the following command:
+Edit the database configuration, changing the username and password in
+the `config/dev.exs` and `config/test.exs` files.
 
-    mix openmaize.gen.phoenixauth
+If you have `sed` installed, you can do this by running the following commands:
 
-If you want to add email confirmation and password resetting, add
-the `--confirm` option:
-
-    mix openmaize.gen.phoenixauth --confirm
-
-If you want to create authentication files for an api, use the `--api` option
-(currently, the confirm option cannot be used together with api):
-
-    mix openmaize.gen.phoenixauth --api
+    sed -i 's/username: "postgres"/username: "dev"/g' config/dev.exs config/test.exs
+    sed -i 's/password: "postgres"/password: System.get_env("POSTGRES_PASS")/g' config/dev.exs config/test.exs
 
 ###Create the database and run the migration
 

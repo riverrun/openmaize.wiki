@@ -64,7 +64,7 @@ If you have `sed` installed, you can do this by running the following commands:
 
 If you ran the `mix openmaize.phx` command with the `--confirm` option,
 you will need to edit the `lib/name_of_your_project/mailer.ex`
-file, using an email library of your choice.
+file, using an email library of your choice. See [this page](https://github.com/riverrun/openmaize/wiki/Email-confirmation) for more information.
 
 To see which routes are available, you can run `mix phoenix.routes`,
 and to start the server, run `mix phoenix.server`. For tests, run

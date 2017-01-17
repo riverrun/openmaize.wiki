@@ -1,4 +1,4 @@
-##Welcome to the openmaize wiki!
+##Welcome to the Openmaize wiki!
 
 Openmaize is an authentication library for Plug-based Elixir applications.
 
@@ -6,7 +6,7 @@ Summary:
 
 * [What is Openmaize](https://github.com/riverrun/openmaize/wiki/What-is-Openmaize)
 * [Use Openmaize with a new Phoenix project](https://github.com/riverrun/openmaize/wiki/Openmaize-with-a-new-phoenix-project)
-* Integrate Openmaize in an existing Phoenix project (coming soon!)
+* [Integrate Openmaize into an existing Phoenix project](https://github.com/riverrun/openmaize/wiki/Openmaize-with-an-existing-phoenix-project)
 * Available authentication modes (coming soon!)
 * [Reference sources](https://github.com/riverrun/openmaize/wiki/Reference-sources)
 

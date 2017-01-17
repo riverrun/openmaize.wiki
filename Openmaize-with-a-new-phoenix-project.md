@@ -62,8 +62,8 @@ If you have `sed` installed, you can do this by running the following commands:
 
 ###Customize the Phoenix app
 
-If you ran the `mix openmaize.gen.phoenixauth` command with the
-`--confirm` option, you will need to edit the `lib/name_of_your_project/mailer.ex`
+If you ran the `mix openmaize.phx` command with the `--confirm` option,
+you will need to edit the `lib/name_of_your_project/mailer.ex`
 file, using an email library of your choice.
 
 To see which routes are available, you can run `mix phoenix.routes`,

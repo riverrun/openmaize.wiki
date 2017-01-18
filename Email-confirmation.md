@@ -5,9 +5,10 @@ to implement email confirmation will be ready. However, you will still need to c
 module yourself, using an email library of your choice. See the example below for information
 about how to do this with Bamboo.
 
-###An outline of the email confirmation process
+##An outline of the email confirmation process
 
-The process of confirming the user's email address is mostly the same as that of resetting the password.
+The processes of confirming the user's email address and of resetting the password are mostly
+the same as each other and are shown below:
 
 1. A key is created and a link containing the key is sent to the user
     * with email confirmation, this is done when creating the user in the user_controller
@@ -20,7 +21,7 @@ or the `edit` function in the password_reset_controller
     * if the key is invalid, an `openmaize_error` message is added to the `conn`
 4. The user is redirected to the login page
 
-###Example email module
+##Example email module
 
 This [example app](https://github.com/riverrun/openmaize-phoenix-example) shows you how you can use Bamboo,
 with Bamboo.SMTPAdapter, to handle emailing the users.

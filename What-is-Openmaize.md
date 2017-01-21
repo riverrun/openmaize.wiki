@@ -25,7 +25,7 @@ will be added to the `conn`.
 
 ###Openmaize.OnetimePass
 
-Attempt to login the user a one-time password. As with Openmaize.Login, either an
+Attempt to login the user using a one-time password. As with Openmaize.Login, either an
 `openmaize_info` or an `openmaize_error` message will be added to the `conn`.
 
 ###Openmaize.ConfirmEmail

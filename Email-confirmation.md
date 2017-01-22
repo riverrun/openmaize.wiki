@@ -26,4 +26,16 @@ or the `edit` function in the password_reset_controller
 This [example app](https://github.com/riverrun/openmaize-phoenix-example) shows you how you can use Bamboo,
 with Bamboo.SMTPAdapter, to handle emailing the users.
 
-The relevant files to look at are `mix.exs`, `lib/email.ex`, `lib/welcome/mailer.ex`, `config/config.exs` and `config/test.exs`.
+The relevant files to look at are:
+
+* mix.exs
+    * `:bamboo` is added to the applications
+    * `:bamboo` and `:bamboo_smtp` are added to the deps
+* lib/email.ex
+    * the main email module - containing the `ask_confirm/2`, `ask_reset/2` and `receipt_confirm/1` functions
+* lib/welcome/mailer.ex
+    * a simple module that provides the `deliver_now` and `deliver_later` functions.
+* config/config.exs
+    * main configuration
+* config/test.exs
+    * test configuration

@@ -4,18 +4,20 @@ Openmaize is a collection of functions which can be used to authenticate users i
 
 Before going into more detail about what Openmaize is, it will be useful to look closer at what a `Plug` is.
 
-In simple terms, a Plug is a function that takes a `conn` (connection) struct as input, modifies the struct or checks certain values within the struct, and then returns the struct. As Plugs are composable, it is very straightforward to chain many of them together into a `pipeline`.
+In simple terms, a Plug is a function that takes a `conn` (connection) struct as input, modifies the struct or checks certain values within the struct, and then returns the struct. As Plugs are composable, it is very straightforward to chain many of them together into a `pipeline`. When the function (route) for a page / resource is called, the user can then be granted or denied access (or some other action can be taken) based on the information in the `conn` struct.
 
 ##Openmaize Plugs
 
 All of the Openmaize Plugs check values within the conn struct and then either set the `current_user` or add an `openmaize_info` or `openmaize_error` message to the conn struct.
+
+The descriptions below give an overview of each Openmaize Plug. For more information, see the relevant module's documentation.
 
 ###Openmaize.Authenticate
 
 Set the `current_user` value based on the session information in the `conn`.
 If no session information is found, the `current_user` is set to nil.
 
-In a Phoenix app, you would use Openmaize.Authenticate in the web/router.ex file.
+In a Phoenix app, you would normally use Openmaize.Authenticate in the web/router.ex file.
 
 ###Openmaize.Login
 

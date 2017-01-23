@@ -1,6 +1,6 @@
-This page looks at how to handle access control in combination with Openmaize.
+This page looks at how to handle access control using the output from Openmaize.Authenticate.
 
-The first section will deal with creating a Plug which you can add to the controller, and the second section will look at overriding the default `action` function (this method can only be used with Phoenix apps).
+The first section dealr with creating a Plug which you can add to the controller, and the second section looks at overriding the default `action` function (this method can only be used with Phoenix apps).
 
 The functions `user_check`, `id_check`, `auth_error` and `auth_action` in the examples below are all defined in [this module](https://github.com/riverrun/openmaize-phoenix-example/blob/master/web/controllers/authorize.ex).
 
@@ -30,9 +30,12 @@ The following Plug can be used to grant / deny access based on user role:
     def role_check(%Plug.Conn{assigns: %{current_user: nil}} = conn, _opts) do
       auth_error conn, "You need to log in to view this page", session_path(conn, :new)
     end
-    def role_check(%Plug.Conn{assigns: %{current_user: current_user}} = conn, opts) do
-      if current_user.role in opts.roles, do: conn,
+    def role_check(%Plug.Conn{assigns: %{current_user: current_user}} = conn, [roles: roles]) do
+      if current_user.role in roles, do: conn,
       else: auth_error conn, "You are not authorized to view this page", user_path(conn, :index)
+    end
+    def role_check(conn, _) do
+      auth_error conn, "You are not authorized to view this page", user_path(conn, :index)
     end
 
 To call this Plug, add the following line to the controller:

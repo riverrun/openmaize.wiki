@@ -7,17 +7,13 @@ Run the following commands (replace alibaba with the name of your project):
 
 ###Run the Openmaize installer
 
-Download and install the [openmaize_phx installer](https://github.com/riverrun/openmaize/raw/master/installer/archives/openmaize_phx-2.7.0.ez).
+Download and install the [openmaize_phx installer](https://github.com/riverrun/openmaize/raw/master/installer/archives/openmaize_phx.ez).
 
-    mix archive.install https://github.com/riverrun/openmaize/raw/master/installer/archives/openmaize_phx-2.7.0.ez
+    mix archive.install https://github.com/riverrun/openmaize/raw/master/installer/archives/openmaize_phx.ez
 
 For a basic setup, run the following command:
 
     mix openmaize.phx
-
-With the above command, the user model uses "username" to identify the user. If you want to use "email" instead, run this command:
-
-    mix openmaize.phx email
 
 If you want to add email confirmation and password resetting, add
 the `--confirm` option:
@@ -34,7 +30,7 @@ If you want to create authentication files for an api, use the `--api` option:
 
     ```elixir
     defp deps do
-      [{:openmaize, "~> 2.7"}]
+      [{:openmaize, "~> 2.8"}]
     end
     ```
 
@@ -47,6 +43,21 @@ If you want to create authentication files for an api, use the `--api` option:
     ```
 
 3. Run `mix deps.get`
+
+###Change the user-identifier, if necessary
+
+The user-identifier, which is used to identify (and index) the user in the database, is `:username`. If you want to change it, to `:email` or something else, you will need to edit the following files (`:email` is used as an example):
+
+* web/models/user.ex
+    * change the `unique_constraint` value
+* priv/repo/migrations/*_create_user.exs
+    * change the `user_index` value
+* web/controllers/session_controller.ex
+    * change `plug Openmaize.Login when action in [:create]` to `plug Openmaize.Login, [unique_id: :email] when action in [:create]`
+* test/controllers/session_controller.exs
+    * edit the `valid_attrs` and `invalid_attrs`
+* web/templates/session/new.html.eex
+    * change the username form-group to an email form-group
 
 ###Edit the database configuration
 

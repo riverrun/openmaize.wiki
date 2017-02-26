@@ -48,13 +48,9 @@ The user-identifier, which is used to identify (and index) the user in the datab
     * change the `user_index` value
 * web/controllers/session_controller.ex
     * change
-
         plug Openmaize.Login when action in [:create]
-
     to
-
         plug Openmaize.Login, [unique_id: :username] when action in [:create]
-
 * test/controllers/session_controller.exs
     * edit the `valid_attrs` and `invalid_attrs`
 * web/templates/session/new.html.eex

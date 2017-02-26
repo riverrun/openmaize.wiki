@@ -47,21 +47,18 @@ The user-identifier, which is used to identify (and index) the user in the datab
 * priv/repo/migrations/*_create_user.exs
     * change the `user_index` value
 * web/controllers/session_controller.ex
-    * change `plug Openmaize.Login when action in [:create]` to `plug Openmaize.Login, [unique_id: :username] when action in [:create]`
+    * change
+
+        plug Openmaize.Login when action in [:create]
+
+    to
+
+        plug Openmaize.Login, [unique_id: :username] when action in [:create]
+
 * test/controllers/session_controller.exs
     * edit the `valid_attrs` and `invalid_attrs`
 * web/templates/session/new.html.eex
     * change the email form-group to a username form-group
-
-###Edit the database configuration
-
-Edit the database configuration, changing the username and password in
-the `config/dev.exs` and `config/test.exs` files.
-
-If you have `sed` installed, you can do this by running the following commands:
-
-    sed -i 's/username: "postgres"/username: "dev"/g' config/dev.exs config/test.exs
-    sed -i 's/password: "postgres"/password: System.get_env("POSTGRES_PASS")/g' config/dev.exs config/test.exs
 
 ###Create the database and run the migration
 

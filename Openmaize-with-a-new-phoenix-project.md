@@ -15,8 +15,7 @@ For a basic setup, run the following command:
 
     mix openmaize.phx
 
-If you want to add email confirmation and password resetting, add
-the `--confirm` option:
+If you want to add email confirmation and password resetting, add the `--confirm` option:
 
     mix openmaize.phx --confirm
 
@@ -47,14 +46,12 @@ The user-identifier, which is used to identify (and index) the user in the datab
 * priv/repo/migrations/*_create_user.exs
     * change the `user_index` value
 * web/controllers/session_controller.ex
-    * change
-        plug Openmaize.Login when action in [:create]
-    to
-        plug Openmaize.Login, [unique_id: :username] when action in [:create]
+    * change `plug Openmaize.Login when action in [:create]` to
+`plug Openmaize.Login, [unique_id: :username] when action in [:create]`
 * test/controllers/session_controller.exs
     * edit the `valid_attrs` and `invalid_attrs`
 * web/templates/session/new.html.eex
-    * change the email form-group to a username form-group
+    * change the `email` form-group to a `username` form-group
 
 ###Create the database and run the migration
 

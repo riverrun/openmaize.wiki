@@ -1,4 +1,4 @@
-##Welcome to the Openmaize wiki!
+## Welcome to the Openmaize wiki!
 
 Openmaize is an authentication library for Plug-based Elixir applications.
 

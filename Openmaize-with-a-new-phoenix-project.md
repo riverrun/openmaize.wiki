@@ -1,11 +1,11 @@
-###Create new phoenix project
+### Create new phoenix project
 
 Run the following commands (replace alibaba with the name of your project):
 
     mix phoenix.new alibaba
     cd alibaba
 
-###Run the Openmaize installer
+### Run the Openmaize installer
 
 Download and install the [openmaize_phx installer](https://github.com/riverrun/openmaize/raw/master/installer/archives/openmaize_phx.ez).
 
@@ -23,7 +23,7 @@ If you want to create authentication files for an api, use the `--api` option:
 
     mix openmaize.phx --api
 
-###Add openmaize to deps
+### Add openmaize to deps
 
 Make sure you are using Elixir 1.4 or above.
 
@@ -37,7 +37,7 @@ Make sure you are using Elixir 1.4 or above.
 
 2. Run `mix deps.get`
 
-###Change the user-identifier, if necessary
+### Change the user-identifier, if necessary
 
 The user-identifier, which is used to identify (and index) the user in the database, is `:email`. If you want to change it, to `:username` or something else, you will need to edit the following files (`:username` is used as an example):
 
@@ -53,11 +53,11 @@ The user-identifier, which is used to identify (and index) the user in the datab
 * web/templates/session/new.html.eex
     * change the `email` form-group to a `username` form-group
 
-###Create the database and run the migration
+### Create the database and run the migration
 
     mix ecto.setup
 
-###Customize the Phoenix app
+### Customize the Phoenix app
 
 If you ran the `mix openmaize.phx` command with the `--confirm` option,
 you will need to edit the `lib/name_of_your_project/mailer.ex`

@@ -19,6 +19,22 @@ If no session information is found, the `current_user` is set to nil.
 
 In a Phoenix app, you would normally use Openmaize.Authenticate in the web/router.ex file.
 
+If you want to only run Openmaize.Authenticate for specific routes, you need to create a
+separate pipeline and scope, which is then only called for the routes you want to be
+authenticated, as in the following example:
+
+    pipeline :authenticate do
+      plug Openmaize.Authenticate
+    end
+
+    scope "/" do
+      pipe_through :browser
+    end
+
+    scope "/users" do
+      pipe_through [:browser, :authenticate]
+    end
+
 ### Openmaize.Login
 
 Attempt to login the user. If the login is successful, an `openmaize_info` message will
